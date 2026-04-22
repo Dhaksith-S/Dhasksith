@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sapore — Fine Dining Reimagined</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F8F4EE;
+      --charcoal: #1C1C1C;
+      --gold: #C9A96E;
+      --gold-light: #E8D5B0;
+      --rust: #A0522D;
+      --sage: #7A8C6E;
+      --white: #FFFFFF;
+      --gray: #6B6B6B;
+      --light-gray: #E8E4DF;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.08);
+      --shadow-heavy: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 24px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(248,244,238,0.95);
+      backdrop-filter: blur(16px);
+      padding: 16px 60px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 600;
+      color: var(--charcoal); letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--charcoal);
+      text-decoration: none; position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--charcoal); color: var(--cream);
+      padding: 12px 28px; border-radius: var(--radius-sm);
+      font-size: 13px; letter-spacing: 1px; font-weight: 500;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--charcoal); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--charcoal);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 80px;
+      gap: 80px;
+    }
+    .hero-text {}
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 32px;
+    }
+    .hero-tag::before {
+      content: ''; width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 84px);
+      font-weight: 300; line-height: 1.1;
+      margin-bottom: 28px; letter-spacing: -1px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-desc {
+      font-size: 16px; color: var(--gray);
+      line-height: 1.8; max-width: 440px;
+      margin-bottom: 48px;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 24px;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--charcoal);
+      padding: 16px 36px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s; border: none; cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--charcoal); color: var(--cream);
+      transform: translateY(-2px); box-shadow: var(--shadow);
+    }
+    .btn-ghost {
+      color: var(--charcoal); font-size: 13px; font-weight: 400;
+      letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; display: flex; align-items: center; gap: 10px;
+      transition: gap 0.3s;
+    }
+    .btn-ghost:hover { gap: 16px; color: var(--gold); }
+    .btn-ghost span { font-size: 18px; }
+
+    .hero-image {
+      position: relative; height: 600px;
+    }
+    .hero-img-main {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #3D2B1F 0%, #6B3A2A 40%, #A0522D 100%);
+      border-radius: var(--radius-lg);
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-heavy);
+    }
+    .hero-img-main::before {
+      content: '🍽️';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 100px; opacity: 0.15;
+    }
+    .hero-img-main::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4));
+    }
+    .hero-badge {
+      position: absolute; bottom: 40px; left: -30px;
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 20px 24px; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .hero-badge-icon { font-size: 32px; }
+    .hero-badge-text { font-size: 11px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+    .hero-badge-num {
+      font-family: var(--font-display); font-size: 28px;
+      color: var(--charcoal); font-weight: 600;
+    }
+    .hero-float {
+      position: absolute; top: 40px; right: -20px;
+      background: var(--gold); color: var(--charcoal);
+      border-radius: var(--radius-md); padding: 16px 20px;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .hero-float-num {
+      font-family: var(--font-display); font-size: 32px; font-weight: 600;
+    }
+    .hero-float-text { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--light-gray);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 36px; font-weight: 600; color: var(--charcoal);
+    }
+    .stat-label { font-size: 12px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 100px 60px; }
+    .section-tag {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300; line-height: 1.2;
+      margin-bottom: 20px; letter-spacing: -0.5px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      background: var(--charcoal);
+    }
+    .about-images { position: relative; height: 500px; }
+    .about-img1 {
+      position: absolute; top: 0; left: 0;
+      width: 65%; height: 70%;
+      background: linear-gradient(135deg, #8B4513, #D2691E);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-heavy);
+    }
+    .about-img2 {
+      position: absolute; bottom: 0; right: 0;
+      width: 55%; height: 55%;
+      background: linear-gradient(135deg, #C9A96E, #E8D5B0);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-heavy);
+    }
+    .about-exp {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      background: var(--gold); border-radius: var(--radius-md);
+      padding: 24px; text-align: center; z-index: 10;
+      box-shadow: var(--shadow-heavy);
+    }
+    .about-exp-num {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 600; color: var(--charcoal);
+    }
+    .about-exp-text { font-size: 11px; letter-spacing: 2px; color: var(--charcoal); text-transform: uppercase; }
+
+    .about-content { color: var(--cream); }
+    .about-content .section-tag { color: var(--gold-light); }
+    .about-content .section-title { color: var(--cream); }
+    .about-desc {
+      font-size: 15px; color: rgba(248,244,238,0.7);
+      line-height: 1.9; margin-bottom: 40px;
+    }
+    .about-features { display: flex; flex-direction: column; gap: 20px; }
+    .feature-item {
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .feature-text h4 {
+      color: var(--cream); font-size: 15px; font-weight: 500; margin-bottom: 4px;
+    }
+    .feature-text p { color: rgba(248,244,238,0.6); font-size: 13px; line-height: 1.6; }
+
+    /* ─── MENU ─── */
+    #menu { background: var(--cream); }
+    .menu-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 60px;
+    }
+    .menu-tabs {
+      display: flex; gap: 8px;
+    }
+    .tab {
+      padding: 10px 24px; border-radius: 100px;
+      font-size: 13px; font-weight: 400; letter-spacing: 0.5px;
+      cursor: pointer; border: 1px solid var(--light-gray);
+      background: transparent; color: var(--gray);
+      transition: all 0.3s;
+    }
+    .tab.active {
+      background: var(--charcoal); color: var(--cream); border-color: var(--charcoal);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .menu-card {
+      background: var(--white); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px); box-shadow: var(--shadow-heavy);
+    }
+    .menu-card-img {
+      height: 220px;
+      background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #C9A96E 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 60px;
+    }
+    .menu-card-img.img2 { background: linear-gradient(135deg, #2d4a22 0%, #4a7c3f 50%, #7A8C6E 100%); }
+    .menu-card-img.img3 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+    .menu-card-img.img4 { background: linear-gradient(135deg, #4a1942 0%, #8b2fc9 50%, #c96f9e 100%); }
+    .menu-card-img.img5 { background: linear-gradient(135deg, #3d2b1f 0%, #6b3a2a 50%, #c09060 100%); }
+    .menu-card-img.img6 { background: linear-gradient(135deg, #1a3a4a 0%, #2e6b8a 50%, #5ab0d4 100%); }
+    .menu-badge {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--gold); color: var(--charcoal);
+      font-size: 11px; font-weight: 500; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 100px; text-transform: uppercase;
+    }
+    .menu-card-body { padding: 24px; }
+    .menu-card-cat {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .menu-card-name {
+      font-family: var(--font-display); font-size: 22px;
+      color: var(--charcoal); margin-bottom: 8px; font-weight: 400;
+    }
+    .menu-card-desc { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+    .menu-card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .menu-card-price {
+      font-family: var(--font-display); font-size: 24px;
+      color: var(--charcoal); font-weight: 600;
+    }
+    .menu-card-price span { font-size: 14px; font-weight: 300; color: var(--gray); }
+    .btn-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--charcoal); color: var(--cream);
+      border: none; cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+    }
+    .btn-icon:hover { background: var(--gold); color: var(--charcoal); }
+
+    /* ─── RESERVATION ─── */
+    #reservation {
+      background: linear-gradient(135deg, #1C1C1C 0%, #2D2418 100%);
+      text-align: center;
+    }
+    #reservation .section-tag { justify-content: center; }
+    #reservation .section-title { color: var(--cream); }
+    #reservation .section-tag { color: var(--gold-light); }
+    .res-desc {
+      font-size: 16px; color: rgba(248,244,238,0.6);
+      max-width: 500px; margin: 0 auto 60px; line-height: 1.8;
+    }
+    .res-form {
+      display: grid; grid-template-columns: repeat(4, 1fr) auto;
+      gap: 16px; max-width: 900px; margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: var(--radius-md); padding: 32px;
+    }
+    .form-group { text-align: left; }
+    .form-group label {
+      display: block; font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .form-group input, .form-group select {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(248,244,238,0.15);
+      border-radius: var(--radius-sm); padding: 14px 16px;
+      color: var(--cream); font-family: var(--font-body);
+      font-size: 14px; outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: var(--charcoal); }
+    .res-form .btn-primary { align-self: flex-end; white-space: nowrap; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--cream); }
+    .testimonials-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 60px;
+    }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .testi-card {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 36px; box-shadow: var(--shadow);
+      position: relative; transition: transform 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-card.featured {
+      background: var(--charcoal); color: var(--cream);
+    }
+    .testi-quote {
+      font-family: var(--font-display); font-size: 64px;
+      color: var(--gold); line-height: 0.5; margin-bottom: 24px;
+    }
+    .testi-text {
+      font-family: var(--font-display); font-style: italic;
+      font-size: 18px; line-height: 1.7;
+      color: var(--charcoal); margin-bottom: 28px;
+    }
+    .testi-card.featured .testi-text { color: var(--cream); }
+    .testi-author { display: flex; align-items: center; gap: 16px; }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--rust));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 600; color: white;
+      font-family: var(--font-display);
+    }
+    .testi-name {
+      font-weight: 500; font-size: 14px;
+    }
+    .testi-role { font-size: 12px; color: var(--gray); }
+    .testi-card.featured .testi-role { color: rgba(248,244,238,0.5); }
+    .testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal); color: var(--cream);
+      padding: 80px 60px 40px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 60px;
+    }
+    .footer-brand .nav-logo { color: var(--cream); display: block; margin-bottom: 20px; }
+    .footer-desc { font-size: 14px; color: rgba(248,244,238,0.5); line-height: 1.8; margin-bottom: 28px; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(248,244,238,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer; transition: all 0.3s;
+      text-decoration: none; color: var(--cream);
+    }
+    .social-btn:hover { border-color: var(--gold); background: var(--gold); color: var(--charcoal); }
+    .footer-col h4 {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a {
+      color: rgba(248,244,238,0.6); text-decoration: none;
+      font-size: 14px; transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--cream); }
+    .footer-bottom {
+      border-top: 1px solid rgba(248,244,238,0.1);
+      padding-top: 32px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 13px; color: rgba(248,244,238,0.4); }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0;
+      background: var(--cream); z-index: 200;
+      flex-direction: column; padding: 80px 40px 40px;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 36px;
+      color: var(--charcoal); text-decoration: none; font-weight: 300;
+    }
+    .mobile-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: none; font-size: 28px; cursor: pointer;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      nav { padding: 20px 32px; }
+      nav.scrolled { padding: 14px 32px; }
+      #home { padding: 100px 32px 60px; gap: 40px; }
+      section { padding: 80px 32px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      #home {
+        grid-template-columns: 1fr; padding: 100px 24px 60px;
+        text-align: center;
+      }
+      .hero-image { height: 320px; }
+      .hero-badge { left: 0; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; gap: 32px; }
+      .hero-desc { margin: 0 auto 40px; }
+      .hero-tag { justify-content: center; }
+
+      #about { grid-template-columns: 1fr; padding: 60px 24px; }
+      .about-images { height: 300px; margin-bottom: 20px; }
+
+      section { padding: 60px 24px; }
+      .menu-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .res-form { grid-template-columns: 1fr 1fr; }
+      .res-form .btn-primary { grid-column: 1 / -1; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Sa<span>p</span>ore</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reservation">Reserve</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#reservation" class="nav-cta">Book a Table</a>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()">✕</button>
+  <a href="#home" onclick="toggleMobile()">Home</a>
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#menu" onclick="toggleMobile()">Menu</a>
+  <a href="#reservation" onclick="toggleMobile()">Reserve</a>
+  <a href="#testimonials" onclick="toggleMobile()">Reviews</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-text fade-up">
+    <div class="hero-tag">Award Winning Restaurant</div>
+    <h1 class="hero-title">
+      Experience the Art of<br><em>Fine Dining</em>
+    </h1>
+    <p class="hero-desc">
+      Where culinary tradition meets modern creativity. Every dish is a story told through seasonal ingredients, passionate craftsmanship, and timeless flavors.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#reservation" class="btn-ghost">Reserve a Table <span>→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">50k+</div>
+        <div class="stat-label">Happy Guests</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image fade-up" style="transition-delay:0.2s">
+    <div class="hero-img-main"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon">⭐</div>
+      <div>
+        <div class="hero-badge-num">4.9</div>
+        <div class="hero-badge-text">1,200+ Reviews</div>
+      </div>
+    </div>
+    <div class="hero-float">
+      <div class="hero-float-num">3×</div>
+      <div class="hero-float-text">Michelin<br>Recognized</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-images fade-up">
+    <div class="about-img1"></div>
+    <div class="about-img2"></div>
+    <div class="about-exp">
+      <div class="about-exp-num">12</div>
+      <div class="about-exp-text">Years of<br>Passion</div>
+    </div>
+  </div>
+  <div class="about-content fade-up" style="transition-delay:0.2s">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-title">Crafted with <em>Love</em> & Tradition</h2>
+    <p class="about-desc">
+      Founded in 2012, Sapore has been redefining the dining experience in the heart of the city. Our kitchen is a stage where classical techniques meet bold modern flavors, creating memorable moments for every guest.
+    </p>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-text">
+          <h4>Farm-to-Table Sourcing</h4>
+          <p>We partner with local farms to bring the freshest seasonal ingredients directly to your plate.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👨‍🍳</div>
+        <div class="feature-text">
+          <h4>Master Chefs</h4>
+          <p>Our culinary team brings decades of combined experience from Michelin-starred restaurants worldwide.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🍷</div>
+        <div class="feature-text">
+          <h4>Curated Wine Selection</h4>
+          <p>Over 200 labels handpicked by our sommelier to perfectly complement every dish.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-tag">Our Offerings</div>
+      <h2 class="section-title">Signature <em>Dishes</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab active">All</button>
+      <button class="tab">Starters</button>
+      <button class="tab">Mains</button>
+      <button class="tab">Desserts</button>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card fade-up">
+      <div class="menu-card-img">🥩<div class="menu-badge">Chef's Pick</div></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Main Course</div>
+        <h3 class="menu-card-name">Wagyu Beef Tenderloin</h3>
+        <p class="menu-card-desc">Prime A5 wagyu, truffle jus, roasted bone marrow, seasonal microgreens.</p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹2,800 <span>per serving</span></div>
+          <button class="btn-icon">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" style="transition-delay:0.1s">
+      <div class="menu-card-img img2">🌿<div class="menu-badge">Vegan</div></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Starter</div>
+        <h3 class="menu-card-name">Garden Gazpacho</h3>
+        <p class="menu-card-desc">Heirloom tomatoes, cucumber foam, basil oil, edible flower garnish.</p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹680 <span>per serving</span></div>
+          <button class="btn-icon">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" style="transition-delay:0.2s">
+      <div class="menu-card-img img3">🦞</div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Main Course</div>
+        <h3 class="menu-card-name">Lobster Bisque Risotto</h3>
+        <p class="menu-card-desc">Carnaroli rice, whole lobster tail, saffron bisque, crispy shallots.</p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹1,950 <span>per serving</span></div>
+          <button class="btn-icon">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" style="transition-delay:0.1s">
+      <div class="menu-card-img img4">🍫</div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Dessert</div>
+        <h3 class="menu-card-name">Dark Chocolate Sphere</h3>
+        <p class="menu-card-desc">Valrhona 70% chocolate dome, passion fruit curd, gold leaf, raspberry coulis.</p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹780 <span>per serving</span></div>
+          <button class="btn-icon">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" style="transition-delay:0.2s">
+      <div class="menu-card-img img5">🍗</div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Main Course</div>
+        <h3 class="menu-card-name">Truffle Roast Chicken</h3>
+        <p class="menu-card-desc">Free-range corn-fed chicken, black truffle butter, pomme purée, jus gras.</p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹1,400 <span>per serving</span></div>
+          <button class="btn-icon">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card fade-up" style="transition-delay:0.3s">
+      <div class="menu-card-img img6">🐟<div class="menu-badge">Seasonal</div></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Main Course</div>
+        <h3 class="menu-card-name">Sea Bass en Papillote</h3>
+        <p class="menu-card-desc">Wild sea bass, fennel, lemon beurre blanc, caviar garnish, dill oil.</p>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹1,750 <span>per serving</span></div>
+          <button class="btn-icon">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="section-tag">Book Your Experience</div>
+  <h2 class="section-title">Reserve a <em>Table</em></h2>
+  <p class="res-desc">Join us for an unforgettable culinary journey. We recommend booking at least 3 days in advance for weekend dining.</p>
+  <div class="res-form">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Full Name" />
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" />
+    </div>
+    <div class="form-group">
+      <label>Time</label>
+      <select>
+        <option>7:00 PM</option>
+        <option>7:30 PM</option>
+        <option>8:00 PM</option>
+        <option>8:30 PM</option>
+        <option>9:00 PM</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Guests</label>
+      <select>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+        <option>6 Guests</option>
+        <option>8+ Guests</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="alert('Table reserved! Confirmation sent to your email.')">Reserve Now</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div>
+      <div class="section-tag">Guest Reviews</div>
+      <h2 class="section-title">What Our <em>Guests</em> Say</h2>
+    </div>
+    <a href="#reservation" class="btn-primary">Book Now</a>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">An absolutely transcendent dining experience. The wagyu was the most tender piece of meat I've ever tasted. Service was impeccable.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <div class="testi-name">Priya Menon</div>
+          <div class="testi-role">Food Blogger, Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card featured fade-up" style="transition-delay:0.15s">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Sapore redefined what fine dining means to me. Every course was a revelation — bold, balanced, and beautifully presented. I'll return every anniversary.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Arjun Sharma</div>
+          <div class="testi-role">Corporate Executive, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.3s">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">The chocolate sphere dessert alone is worth the visit. Magical plating, incredible flavors. This is the restaurant I recommend to every visiting client.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sneha Iyer</div>
+          <div class="testi-role">Architect, Coimbatore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">Sa<span>p</span>ore</a>
+      <p class="footer-desc">Fine dining in the heart of the city. Crafting memorable culinary experiences since 2012.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#">📷</a>
+        <a class="social-btn" href="#">🐦</a>
+        <a class="social-btn" href="#">💼</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="#">12 Heritage Lane, Coimbatore</a></li>
+        <li><a href="#">Mon–Fri: 6pm – 11pm</a></li>
+        <li><a href="#">Sat–Sun: 12pm – 11pm</a></li>
+        <li><a href="#">+91 98765 43210</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Private Dining</h4>
+      <ul>
+        <li><a href="#">Corporate Events</a></li>
+        <li><a href="#">Anniversaries</a></li>
+        <li><a href="#">Wedding Dinners</a></li>
+        <li><a href="#">Chef's Table</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Sapore Restaurant. All rights reserved. | UI Redesign Case Study</p>
+    <p class="footer-copy">Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Menu tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
